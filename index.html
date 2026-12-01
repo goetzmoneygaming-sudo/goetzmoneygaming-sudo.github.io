@@ -1172,7 +1172,7 @@ html.gm-age-locked,html.gm-age-locked body{overflow:hidden!important}
 <!-- ============ SEASON PREMIERE BANNER (temporary — remove after Sunday's premiere stream) ============ -->
 <div id="premiere-banner" role="region" aria-label="Season premiere announcement">
   <div class="premiere-banner-inner">
-    <span class="premiere-banner-text">SEASON PREMIERE — SUNDAY 8 PM CT · UPDATED. UPGRADED. STILL CAN'T BUY A WIN.</span>
+    <span class="premiere-banner-text">SEASON PREMIERE — SUNDAY 7:30 PM CT · UPDATED. UPGRADED. STILL CAN'T BUY A WIN.</span>
     <a class="premiere-banner-link" href="https://twitch.tv/goetzmoney" target="_blank" rel="noopener">Watch Live</a>
   </div>
 </div>
@@ -1248,9 +1248,9 @@ html.gm-age-locked,html.gm-age-locked body{overflow:hidden!important}
         <div class="sched-day event"><div class="d">Thu</div><div class="t">Hoops</div><div class="s">Church Carpet Basketball League</div><div class="s"><a class="sched-link" href="basketball.html">League page →</a></div></div>
         <div class="sched-day maybe"><div class="d">Fri</div><div class="t">?</div></div>
         <div class="sched-day event"><div class="d">Sat</div><div class="t">2PM</div><div class="s">Tabletop RPG with Cache</div></div>
-        <div class="sched-day live"><div class="d">Sun</div><div class="t">8PM</div></div>
+        <div class="sched-day live"><div class="d">Sun</div><div class="t">7:30PM</div></div>
       </div>
-      <p class="sched-note mono" id="sched-note">Sundays 8PM CT — gaming night. Thursdays 6:30PM — Church Carpet Basketball League from Peace Reform Church. Saturdays 2PM — Tabletop RPG, Cache runs the table. All times CT.</p>
+      <p class="sched-note mono" id="sched-note">Sundays 7:30–9:30PM CT — gaming night. Thursdays 6:30PM — Church Carpet Basketball League from Peace Reform Church. Saturdays 2PM — Tabletop RPG, Cache runs the table. All times CT.</p>
 
       <div class="countdown" id="stream-countdown">
         <span class="countdown-label mono" id="cd-label">Next Stream In</span>
@@ -1274,7 +1274,7 @@ html.gm-age-locked,html.gm-age-locked body{overflow:hidden!important}
       <h2 class="section-title display">The Shows</h2>
       <div class="shows-grid">
         <a class="show-card" href="gaming.html">
-          <span class="show-kicker">Sundays · 8 PM CT</span>
+          <span class="show-kicker">Sundays · 7:30 PM CT</span>
           <div class="show-name">Gaming</div>
           <p class="show-hook">Marvel Rivals &amp; Overwatch with Cache riding shotgun — every stat tracked, every dive remembered.</p>
           <span class="show-go">Gaming page &rarr;</span>
@@ -1658,13 +1658,13 @@ html.gm-age-locked,html.gm-age-locked body{overflow:hidden!important}
      (Phase 1): the grid, the note under it, the countdown label, and
      the countdown target(s) all come from that one file, which sits
      next to index.html. The countdown targets the next FIXED stream
-     (Sundays 8pm Central — Fri/Sat are maybes, so they're deliberately
+     (Sundays 7:30pm Central — Fri/Sat are maybes, so they're deliberately
      not counted down to). Central specifically requested, computed
      DST-safe via an Intl round-trip (construct a guess in UTC, check
      what Chicago wall time it actually lands on, correct once for
      CST vs CDT) rather than a hardcoded UTC offset that would silently
      be wrong for half the year. If schedule.json can't be loaded, the
-     page falls back to the static markup + the built-in Sunday 8pm
+     page falls back to the static markup + the built-in Sunday 7:30pm
      target below, exactly as it behaved before the feed existed.
   =================================================================== */
   function chicagoParts(date) {
@@ -1680,8 +1680,8 @@ html.gm-age-locked,html.gm-age-locked body{overflow:hidden!important}
 
   // Countdown targets — schedule.json replaces these when it loads
   // (see loadSchedule below). Built-in default = the pre-feed behavior:
-  // Sundays 8pm Central, the one fixed stream.
-  let STREAM_TARGETS = [{ weekday: 0, hour: 20, minute: 0 }];
+  // Sundays 7:30pm Central, the one fixed stream.
+  let STREAM_TARGETS = [{ weekday: 0, hour: 19, minute: 30 }];
 
   function nextStreamTargetUTC() {
     const WEEKDAY = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
